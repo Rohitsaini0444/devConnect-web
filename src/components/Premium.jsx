@@ -1,25 +1,33 @@
 import { PREMIUM_PLANS } from "../utils/constants";
 import axios from "axios";
 import { BASE_URL } from "../utils/constants";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const PremiumPlans = () => {
   const [isPremium, setIsPremium] = useState(null);
+
+  const fetchPremiumStatus = () => axios.get(
+    `${BASE_URL}/payment/premium/verify`,
+    { withCredentials: true }
+  );
+
   const verifyPremium = async () => {
     try {
-      const response = await axios.get(
-        `${BASE_URL}/payment/verify`,
-        { withCredentials: true }
-      );
-      if (response.data?.isPremium) {
-        setIsPremium(true);
-      } else {
-        setIsPremium(false);
-      }
+      const response = await fetchPremiumStatus();
+      setIsPremium(Boolean(response.data?.isPremium));
     } catch (error) {
       console.error("Payment verification failed:", error.response?.data || error.message);
     }
-  }
+  };
+
+  
+  useEffect(() => {
+    fetchPremiumStatus()
+      .then((response) => setIsPremium(Boolean(response.data?.isPremium)))
+      .catch((error) => {
+        console.error("Payment verification failed:", error.response?.data || error.message);
+      });
+  }, []);
 
   const handlePlanSelect = async (planName) => {
     // Handle plan selection logic here
