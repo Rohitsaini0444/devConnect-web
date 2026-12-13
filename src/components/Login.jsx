@@ -70,7 +70,6 @@ const Login = () => {
     setIsLoading(true);
     try {
       const response = await axios.post(`${BASE_URL}/auth/login`, { email, password }, { withCredentials: true })
-      console.log('Login successful:', response.data);
       const user = response?.data?.user;
       dispatch(setUser(user));
       navigate('/feed');
@@ -98,7 +97,6 @@ const Login = () => {
     setIsLoading(true);
     try {
       const response = await axios.post(`${BASE_URL}/auth/signup`, { firstName, lastName, email, password }, { withCredentials: true })
-      console.log('Registration successful:', response.data);
       const user = response?.data?.user;
       dispatch(setUser(user));
       navigate('/profile');

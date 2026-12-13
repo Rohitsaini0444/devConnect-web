@@ -3,14 +3,15 @@ import { BASE_URL } from '../utils/constants';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { removePost } from '../utils/feedSlice';
+import { Link } from 'react-router-dom';
 
 const UserCard = ({ user }) => {
     const [toastMessage, setToastMessage] = useState(null);
     const dispatch = useDispatch();
+  
     const sendConnectionRequest = async (userId, action) => {
         try {
             const response = await axios.post(`${BASE_URL}/request/send/${action}/${userId}`, {}, { withCredentials: true });
-            console.log('Connection request sent successfully', response.data);
             if (response.data?.message) {
                 setToastMessage(`${response.data.message} with status ${action}`);
                 dispatch(removePost(userId));
@@ -81,7 +82,7 @@ const UserCard = ({ user }) => {
                         </div>
                     )}
 
-                    {user?.showButtons && (
+                    {user?.showButtons ? (
                         <div className="card-actions justify-between pt-4 border-t border-slate-700 mt-4">
                             <button 
                                 className="btn btn-sm btn-primary flex-1 bg-linear-to-r from-purple-600 to-pink-600 border-0 hover:from-purple-500 hover:to-pink-500 text-white"
@@ -101,6 +102,15 @@ const UserCard = ({ user }) => {
                                 </svg>
                                 Ignore
                             </button>
+                        </div>
+                    ) : (
+                        <div className="card-actions justify-center pt-4 border-t border-slate-700 mt-4">
+                            <Link to={`/chat/${user._id}`} state={{ name: `${user.firstName} ${user.lastName}` }} className="btn btn-sm btn-primary w-full bg-linear-to-r from-blue-600 to-purple-600 border-0 hover:from-blue-500 hover:to-purple-500 text-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4-.84L3 20l1.33-3.99A7.5 7.5 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                </svg>
+                                Chat
+                            </Link>
                         </div>
                     )}
                 </div>
