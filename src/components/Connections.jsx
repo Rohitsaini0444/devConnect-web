@@ -12,7 +12,6 @@ const Connections = () => {
         try {
             const response = await axios.get(`${BASE_URL}/user/connections`, { withCredentials: true });
             const connectionsData = await response?.data?.data;
-            console.log('Fetched connections data:', connectionsData);
             dispatch(setConnections(connectionsData));
         }
         catch (error) {
