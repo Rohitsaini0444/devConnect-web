@@ -145,6 +145,7 @@ npm run preview
 - `GET /user/user/connections` — view accepted connections
 - `GET /user/feed` — browse suggested users
 
+
 ## Notes
 
 - The backend uses cookies for JWT-based session management.
