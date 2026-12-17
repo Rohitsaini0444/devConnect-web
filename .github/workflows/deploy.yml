@@ -32,7 +32,7 @@ jobs:
               Buffer.from(token.split('.')[1], 'base64url').toString()
             );
 
-            console.log("OIDC ISS:", payload.iss);
+            console.log("OIDC ISS: ", payload.iss);
             console.log("OIDC AUD:", payload.aud);
             console.log("OIDC SUB:", payload.sub);
             console.log("Repository:", payload.repository);
