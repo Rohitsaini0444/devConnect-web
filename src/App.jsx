@@ -13,7 +13,7 @@ import appStore from "./utils/appStore";
 function App() {
   return (
     <Provider store={appStore}>
-      <Router>
+      <Router basename="/devconnect">
         <Routes>
           <Route path="/" element={<Body />} >
             <Route path="/login" element={<Login />} />
