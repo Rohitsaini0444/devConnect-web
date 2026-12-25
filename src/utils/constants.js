@@ -1,4 +1,11 @@
-export const BASE_URL = location.hostname === "localhost" ? "http://localhost:3000" : "https://rohitsdev.com/api";
+export const BASE_URL = location.hostname === "localhost"
+  ? "http://localhost:3000"
+  : `${location.origin}/devconnect/api`;
+
+export const SOCKET_URL = location.hostname === "localhost"
+  ? "http://localhost:3000"
+  : location.origin;
+  
 export const PREMIUM_PLANS = [
     {
         name: "Silver",
